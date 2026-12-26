@@ -1,0 +1,12 @@
+[SddmGreeterTheme]
+Name=Lightweight Glass
+Description=A minimal, low-memory frosted-glass SDDM theme built with plain QtQuick (no shader blurs, no animated backgrounds).
+Author=archanvay
+Copyright=(c) 2026, archanvay
+License=MIT
+Type=sddm-theme
+Version=1.0
+MainScript=Main.qml
+ConfigFile=theme.conf
+Theme-Id=lightweight-glass
+Theme-API=2.0

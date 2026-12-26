@@ -1,0 +1,10 @@
+*.log
+*.lock
+*.tmp
+*.bak
+*~
+.DS_Store
+__pycache__/
+.venv/
+*.AppImage
+*.iso

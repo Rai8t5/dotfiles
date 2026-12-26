@@ -1,0 +1,94 @@
+# Windows XP Luna theme for Openbox
+border.width: 1
+padding.width: 4
+padding.height: 3
+window.handle.width: 0
+window.client.padding.width: 0
+window.client.padding.height: 0
+border.color: #0054e3
+window.*.grip.bg: parentrelative
+window.*.handle.bg: parentrelative
+window.*.client.color: #ece9d8
+menu.overlap: 0
+menu.border.color: #0054e3
+menu.border.width: 1
+menu.title.bg: Raised Gradient Vertical
+menu.title.bg.color: #0054e3
+menu.title.bg.colorTo: #3d95ff
+menu.title.text.color: #ffffff
+menu.items.bg: Solid Flat
+menu.items.bg.color: #ffffff
+menu.items.text.color: #000000
+menu.items.disabled.text.color: #808080
+menu.items.active.bg: Solid Flat
+menu.items.active.bg.color: #316ac5
+menu.items.active.text.color: #ffffff
+menu.items.active.bg.border.color: #316ac5
+
+# Active window
+window.active.title.bg: Raised Gradient Vertical Border
+window.active.title.bg.color: #0058e6
+window.active.title.bg.colorTo: #0042c4
+window.active.title.bg.border.color: #003399
+window.active.title.separator.color: #003399
+window.active.label.bg: parentrelative
+window.active.label.text.color: #ffffff
+window.active.button.*.bg: Flat Gradient Vertical
+window.active.button.*.bg.color: #5a9bff
+window.active.button.*.bg.colorTo: #2456c8
+window.active.button.*.image.color: #ffffff
+window.active.button.hover.bg.color: #7ab3ff
+window.active.button.hover.bg.colorTo: #3a6fe0
+window.active.button.hover.image.color: #ffffff
+window.active.button.pressed.bg.color: #1b48b5
+window.active.button.pressed.bg.colorTo: #2456c8
+window.active.button.pressed.image.color: #d0e0ff
+window.active.button.disabled.bg.color: #5a9bff
+window.active.button.disabled.bg.colorTo: #2456c8
+window.active.button.disabled.image.color: #9fbdf0
+
+# Active close button (red)
+window.active.button.close.unpressed.bg: Flat Gradient Vertical
+window.active.button.close.unpressed.bg.color: #f58a72
+window.active.button.close.unpressed.bg.colorTo: #d63a1b
+window.active.button.close.unpressed.image.color: #ffffff
+window.active.button.close.hover.bg: Flat Gradient Vertical
+window.active.button.close.hover.bg.color: #ffa58f
+window.active.button.close.hover.bg.colorTo: #e0482a
+window.active.button.close.pressed.bg: Flat Gradient Vertical
+window.active.button.close.pressed.bg.color: #b52c13
+window.active.button.close.pressed.bg.colorTo: #cf3a1e
+window.active.button.close.pressed.image.color: #f0d0c8
+
+# Inactive window
+window.inactive.title.bg: Raised Gradient Vertical Border
+window.inactive.title.bg.color: #7ba2e7
+window.inactive.title.bg.colorTo: #6b93de
+window.inactive.title.bg.border.color: #4a70b8
+window.inactive.title.separator.color: #4a70b8
+window.inactive.label.bg: parentrelative
+window.inactive.label.text.color: #d8e4f8
+window.inactive.button.*.bg: Flat Gradient Vertical
+window.inactive.button.*.bg.color: #93b4ea
+window.inactive.button.*.bg.colorTo: #6c90d6
+window.inactive.button.*.image.color: #e8f0ff
+window.inactive.button.hover.bg.color: #a7c4f2
+window.inactive.button.hover.bg.colorTo: #7fa0df
+window.inactive.button.pressed.bg.color: #5c80c8
+window.inactive.button.pressed.bg.colorTo: #7495d8
+window.inactive.button.pressed.image.color: #c8d8f4
+window.inactive.button.disabled.bg.color: #93b4ea
+window.inactive.button.disabled.bg.colorTo: #6c90d6
+window.inactive.button.disabled.image.color: #b8cdf0
+
+# Inactive close button (muted red)
+window.inactive.button.close.unpressed.bg: Flat Gradient Vertical
+window.inactive.button.close.unpressed.bg.color: #eaa18f
+window.inactive.button.close.unpressed.bg.colorTo: #c96550
+window.inactive.button.close.unpressed.image.color: #f4e3de
+window.inactive.button.close.hover.bg: Flat Gradient Vertical
+window.inactive.button.close.hover.bg.color: #f3b3a3
+window.inactive.button.close.hover.bg.colorTo: #d97a66
+window.inactive.button.close.pressed.bg: Flat Gradient Vertical
+window.inactive.button.close.pressed.bg.color: #b45a46
+window.inactive.button.close.pressed.bg.colorTo: #c96a54

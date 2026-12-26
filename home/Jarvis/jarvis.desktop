@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Jarvis
+Comment=Lightweight Jarvis personal assistant
+Exec=/home/archanvay/Jarvis/run.sh
+Icon=utilities-terminal
+Terminal=false
+Categories=Utility;

@@ -1,0 +1,35 @@
+/*
+ * Tray 
+ */
+
+/*
+#Tray {
+    min-height: 20px;    
+    min-width: 2px;
+    border-left: 1px solid transparent; *If we set this to 0, wierd things happen to the whole border. Hence the right margin hack below*
+    border-top: 1px solid transparent; 
+    border-right: 1px solid transparent;   
+    border-bottom: 1px solid transparent;
+    border-image: url(lxqt-panel/border-tray-left.png);
+    margin-left: 0px;
+    margin-right: 0px;
+    padding-left: 1px;
+}
+*/
+
+/*
+ * Status Notifier
+ *
+ * This ensures the status buttons have a border above/below and do not display a button border on hover/press as per the Windows System Tray.
+ * ***This needs to be in the middle of the Tray / Clock***
+ */
+
+/*
+#StatusNotifierPlugin QToolButton {
+    border-top: 1px solid #848284;
+    border-bottom: 1px solid white;
+    padding: 0px;
+    margin-left: -2px;
+    margin-right: -2px;
+}
+*/

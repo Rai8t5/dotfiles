@@ -1,0 +1,117 @@
+#!/usr/bin/env bash
+# wallpaper-cycle — Hyprland wallpaper switcher (SUPER + W, and --restore at login)
+#
+# Uses swaybg instead of hyprpaper:
+#   * The new wallpaper is started as a fresh background layer ON TOP of the old
+#     one (Hyprland's "layersIn" fade animation blends it in) and the old
+#     process is only killed afterwards. Hyprland's own fallback background is
+#     never exposed, so there is no flash when switching.
+#   * swaybg is tiny compared to hyprpaper (which keeps a full hyprtoolkit /
+#     llvmpipe stack in memory).
+#
+# Every image in ~/Pictures/wallpapers is picked up automatically; the chosen
+# wallpaper is remembered in $XDG_STATE_HOME/wallpaper-cycle/current and
+# restored on the next login by `wallpaper-cycle --restore`.
+#
+# Env overrides (mostly for testing):
+#   WALLPAPER_DIR, WALLPAPER_FIT_MODE (fill), WALLPAPER_FADE_MS (650),
+#   WALLPAPER_STATE_DIR
+set -euo pipefail
+
+WALLPAPER_DIR="${WALLPAPER_DIR:-$HOME/Pictures/wallpapers}"
+STATE_DIR="${WALLPAPER_STATE_DIR:-${XDG_STATE_HOME:-$HOME/.local/state}/wallpaper-cycle}"
+STATE_FILE="$STATE_DIR/current"
+PID_FILE="$STATE_DIR/swaybg.pids"
+FIT_MODE="${WALLPAPER_FIT_MODE:-fill}"   # swaybg: stretch | fit | fill | center | tile
+FADE_MS="${WALLPAPER_FADE_MS:-650}"      # time Hyprland needs to fade the new layer in
+
+notify() {
+    if command -v notify-send >/dev/null 2>&1; then
+        notify-send -a "Wallpaper" -u low -t 1800 "$@" >/dev/null 2>&1 || true
+    fi
+}
+
+fail() {
+    echo "wallpaper-cycle: $1" >&2
+    notify -i dialog-error "Wallpaper" "$1"
+    exit 1
+}
+
+command -v swaybg >/dev/null 2>&1 || fail "swaybg is not installed (pacman -S swaybg)"
+mkdir -p "$STATE_DIR"
+
+# Serialize runs: rapid Super+W presses must not race on the state/PID files.
+exec 9>"$STATE_DIR/lock"
+flock -x 9
+
+# All images in the folder, case-insensitive alphabetical order.
+# print0 + sort -z keeps filenames containing spaces intact.
+mapfile -d '' files < <(
+    find -L "$WALLPAPER_DIR" -maxdepth 1 -type f \
+        \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \
+           -o -iname '*.bmp' -o -iname '*.svg' \) \
+        -print0 2>/dev/null | LC_ALL=C sort -z -f
+)
+count=${#files[@]}
+(( count > 0 )) || fail "No wallpapers found in $WALLPAPER_DIR"
+
+saved=""
+[[ -f "$STATE_FILE" ]] && saved="$(head -n1 -- "$STATE_FILE" 2>/dev/null || true)"
+
+mode="cycle"
+[[ "${1:-}" == "--restore" ]] && mode="restore"
+
+if [[ "$mode" == "restore" ]]; then
+    # Start whatever was on screen last time (fall back to the first image).
+    next="$saved"
+    if [[ -z "$next" || ! -f "$next" ]]; then
+        next="${files[0]}"
+    fi
+    next_index=-1
+    for i in "${!files[@]}"; do
+        [[ "$(realpath -m -- "${files[$i]}")" == "$(realpath -m -- "$next")" ]] && next_index=$i
+    done
+else
+    # Next image after the one currently remembered. If the remembered wallpaper
+    # is not from this folder (or unknown), start with the first image.
+    next_index=0
+    if [[ -n "$saved" ]]; then
+        saved_real="$(realpath -m -- "$saved" 2>/dev/null || true)"
+        for i in "${!files[@]}"; do
+            if [[ "$(realpath -m -- "${files[$i]}")" == "$saved_real" ]]; then
+                next_index=$(( (i + 1) % count ))
+                break
+            fi
+        done
+    fi
+    next="${files[$next_index]}"
+fi
+
+# 1. Map the new wallpaper ABOVE the old one.
+# Close the lock FD in the long-lived swaybg child so it doesn't hold the lock.
+swaybg -i "$next" -m "$FIT_MODE" -o '*' >/dev/null 2>&1 9>&- &
+new_pid=$!
+sleep 0.25
+if ! kill -0 "$new_pid" 2>/dev/null; then
+    fail "swaybg could not display $(basename -- "$next")"
+fi
+
+# 2. Remember it before the old layer disappears.
+printf '%s\n' "$next" > "$STATE_FILE"
+printf '%s\n' "$new_pid" > "$PID_FILE"
+
+# 3. Let Hyprland finish fading the new layer in, then drop every other swaybg
+#    layer (scan /proc so orphans from crashed/old runs are cleaned up too).
+if (( FADE_MS > 0 )); then
+    sleep "$(awk -v ms="$FADE_MS" 'BEGIN { printf "%.3f", ms / 1000 }')"
+fi
+for p in /proc/[0-9]*; do
+    pid=${p##*/}
+    [[ "$pid" == "$new_pid" ]] && continue
+    [[ "$(cat "$p/comm" 2>/dev/null || true)" == "swaybg" ]] && kill "$pid" 2>/dev/null || true
+done
+
+if [[ "$mode" == "cycle" ]]; then
+    notify -i "$next" -h "string:x-canonical-private-synchronous:wallpaper" \
+        "Wallpaper $((next_index + 1))/$count" "$(basename -- "$next")"
+fi

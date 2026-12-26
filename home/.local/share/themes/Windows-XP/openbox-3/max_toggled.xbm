@@ -1,0 +1,4 @@
+#define max_toggled_width 9
+#define max_toggled_height 9
+static unsigned char max_toggled_bits[] = {
+   0x1fc, 0x104, 0x104, 0x2fe, 0x282, 0x182, 0x82, 0xfe, 0x00 };
